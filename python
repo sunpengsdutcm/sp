@@ -1,0 +1,9 @@
+
+
+python
+tmp["Fisher's exact test p value"] = tmp[ ['Mapping', 'Background', 'All Mapping', 'All Background']].apply(lambda x: stats.fisher_exact([[x[0], x[1] - x[0]],[x[2] - x[0], x[3] - x[1] - x[2] + x[0]]])[1], axis=1)
+
+Mapping = 差异蛋白中能注释到某个功能的个数
+Background = 背景蛋白中能注释到某个功能的个数
+All Mapping = 差异蛋白注释到总注释数据库的数目
+All Background = 背景蛋白注释到总注释数据库的数目
